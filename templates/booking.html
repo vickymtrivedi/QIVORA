@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QIVORA | Smart Queue Booking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .qr-section {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f4f7fc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .qr-section h3 {
+            color: #142b49;
+            margin-bottom: 8px;
+        }
+
+        .qr-section p {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .qr-section img {
+            width: 160px;
+            height: 160px;
+            object-fit: contain;
+            background: white;
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .qr-caption {
+            margin-top: 12px;
+            font-weight: 600;
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+
+<div class="booking-container">
+
+    <div class="brand">
+        <h1>QIVORA</h1>
+        <p>Smart Queues. Better Experiences.</p>
+    </div>
+
+    <div class="booking-card">
+
+        <div class="success-icon" style="background:#dbeafe;color:#2563eb;">Q</div>
+
+        <h2>Book Your Queue</h2>
+        <p class="subtitle">Skip the waiting line. Book your token online.</p>
+
+        <form action="{{ url_for('book') }}" method="POST">
+
+            <label>Full Name</label>
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter your full name"
+                minlength="2"
+                maxlength="60"
+                required
+            >
+
+            <label>Mobile Number</label>
+            <input
+                type="tel"
+                name="mobile"
+                placeholder="Enter 10 digit mobile number"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                inputmode="numeric"
+                required
+            >
+
+            <label>Select Service</label>
+            <select name="service" required>
+                <option value="">Choose a service</option>
+                <option value="General Enquiry">General Enquiry</option>
+                <option value="Document Service">Document Service</option>
+                <option value="Consultation">Consultation</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <button type="submit">Get My Token →</button>
+
+        </form>
+
+        <div class="qr-section">
+            <h3>Quick Access with QR</h3>
+            <p>Scan this QR code to open QIVORA booking page.</p>
+
+            <img
+                src="{{ url_for('static', filename='images/qivora_qr.png') }}"
+                alt="QIVORA Booking QR Code"
+            >
+
+            <div class="qr-caption">Scan & Book Your Token</div>
+        </div>
+
+        <p class="footer-text">Secure Online Queue Booking · Powered by QIVORA</p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

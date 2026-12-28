@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QIVORA | Admin Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="booking-container">
+        <div class="brand">
+            <h1>QIVORA</h1>
+            <p>Smart Queues. Better Experiences.</p>
+        </div>
+
+        <div class="booking-card">
+            <h2>Admin Login</h2>
+            <p class="subtitle">Sign in to manage your queue.</p>
+
+            {% if error %}
+                <p style="color: #dc2626; margin-bottom: 15px;">{{ error }}</p>
+            {% endif %}
+
+            <form action="/login" method="POST">
+                <label>Username</label>
+                <input type="text" name="username" placeholder="Enter username" required>
+
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter password" required>
+
+                <button type="submit">Sign In →</button>
+            </form>
+
+            <p class="footer-text">QIVORA Admin Portal</p>
+        </div>
+    </div>
+</body>
+</html>

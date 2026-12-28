@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.pyc
+qivora.db
+.env
+instance/

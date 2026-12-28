@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>QIVORA | Live Token Tracking</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+
+<body>
+
+<div class="booking-container">
+
+    <div class="brand">
+        <h1>QIVORA</h1>
+        <p>Smart Queues. Better Experiences.</p>
+    </div>
+
+    <div class="booking-card token-card">
+
+        <div class="success-icon">✓</div>
+
+        <h2>Booking Confirmed!</h2>
+        <p class="subtitle">Your place in the queue is secured.</p>
+
+        <div class="token-box">
+            <p>YOUR TOKEN NUMBER</p>
+            <h1>{{ booking['token_number'] }}</h1>
+        </div>
+
+        <div id="token-data" data-token="{{ booking['token_number'] }}"></div>
+
+        <div class="token-details">
+
+            <div>
+                <span>Customer Name</span>
+                <strong>{{ booking['name'] }}</strong>
+            </div>
+
+            <div>
+                <span>Service</span>
+                <strong>{{ booking['service'] }}</strong>
+            </div>
+
+            <div>
+                <span>Your Status</span>
+                <strong id="queue-status">{{ booking['status'] }}</strong>
+            </div>
+
+            <div>
+                <span>Current Serving</span>
+                <strong id="current-serving">{{ current_serving }}</strong>
+            </div>
+
+            <div>
+                <span>People Ahead</span>
+                <strong id="people-ahead">{{ people_ahead }}</strong>
+            </div>
+
+        </div>
+
+        <div id="live-message" style="background:#eff6ff;padding:15px;border-radius:10px;margin-top:22px;color:#1d4ed8;font-size:13px;">
+            Live queue tracking is active.
+        </div>
+
+        <p class="footer-text">Powered by QIVORA</p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
